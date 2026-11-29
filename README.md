@@ -4,9 +4,9 @@
 
 ### Aim. Launch. Bounce. Hit every target.
 
-A colorful, two-stage arcade game built with HTML5 Canvas and vanilla JavaScript.
+A colorful, two-stage physics arcade game built with HTML5 Canvas and vanilla JavaScript.
 
-**[▶ Play Cannon Bounce](https://cannon-bounce.hatchable.site)**
+**[▶ PLAY CANNON BOUNCE](https://cannon-bounce.vercel.app/)**
 
 [Source repository](https://github.com/Santhosh-DataFetch/Cannon-Bounce)
 
@@ -16,17 +16,15 @@ A colorful, two-stage arcade game built with HTML5 Canvas and vanilla JavaScript
 
 ## Overview
 
-Cannon Bounce is a small physics-based arcade game. Set the cannon's angle and launch power, fire the character across the stage, and use platforms and spring pads to reach every star target before time runs out.
+Cannon Bounce is a physics-based arcade game. Set the cannon's angle and launch power, fire the character across the stage, and use platforms and spring pads to reach every star target before time runs out.
 
-The game includes two stages: a relaxed training level to learn the controls, followed by a more demanding level with moving platforms and a countdown.
+There are two playable stages: a relaxed training level for learning the controls, followed by a more demanding moving-platform challenge with a shorter countdown.
 
 ## Gameplay
 
-![Cannon Bounce — Training Grounds gameplay](assets/gameplay-training-grounds.png)
-
 ### Stage 1 — Training Grounds
 
-A beginner-friendly arena with three targets, fixed platforms, and a spring pad. Use this stage to learn aiming, launch power, and bouncing.
+A beginner-friendly arena with three targets, fixed platforms, and a spring pad. Learn to aim, tune launch power, and use bounces to reach targets.
 
 ### Stage 2 — Moving Mayhem
 
@@ -53,39 +51,31 @@ A faster challenge with four targets, moving platforms, spring pads, and a short
 - **Two playable stages:** A guided training area and a moving-platform challenge.
 - **Game flow:** Title screen, instructions, HUD, pause menu, restart, victory, and defeat states.
 - **Audio feedback:** Procedurally generated sound effects with an in-game sound toggle.
-- **Responsive layout:** The interface adapts to desktop and smaller screens.
+- **Responsive layout:** Interface adapts to desktop and smaller screens.
 
 ## Run locally
 
 Cannon Bounce is a static browser game. It does not require a package installation or build process.
 
-1. Clone the repository:
+```bash
+git clone https://github.com/Santhosh-DataFetch/Cannon-Bounce.git
+cd Cannon-Bounce
+python3 -m http.server 8080
+```
 
-   ```bash
-   git clone https://github.com/Santhosh-DataFetch/Cannon-Bounce.git
-   cd Cannon-Bounce
-   ```
+Open **http://localhost:8080** in your browser.
 
-2. Start a local HTTP server:
-
-   ```bash
-   python3 -m http.server 8080
-   ```
-
-3. Open **http://localhost:8080** in your browser.
-
-> Use a local HTTP server rather than opening `index.html` directly with `file://`. The game uses native JavaScript modules, which browsers restrict when loaded directly from the filesystem.
+> Use a local HTTP server rather than opening `index.html` directly with `file://`.
 
 ## Project structure
 
 ```text
 Cannon-Bounce/
-├── index.html                         # Game page and interface
-├── style.css                          # Layout, styling, and responsive design
-├── game.js                            # Canvas rendering, physics, controls, and game states
-├── README.md                          # Project documentation
-└── assets/
-    └── gameplay-training-grounds.png  # Gameplay screenshot
+├── index.html   # Game page and interface
+├── style.css    # Layout, styling, and responsive design
+├── game.js      # Canvas rendering, physics, controls, and game states
+├── assets/      # Game art and supporting assets (if present)
+└── README.md    # Project documentation
 ```
 
 ## Built with
@@ -100,11 +90,11 @@ No game engine or external runtime dependencies are required.
 
 ## Live version
 
-The playable web version is hosted on Hatchable:
+The production web version is deployed on Vercel:
 
-**https://cannon-bounce.hatchable.site**
+**[https://cannon-bounce.vercel.app/](https://cannon-bounce.vercel.app/)**
 
-The live deployment and this source repository are maintained separately. Changes to the repository do not automatically update the hosted game.
+The Vercel project is linked to this GitHub repository. New commits to the production branch can trigger automatic deployments.
 
 ---
 
