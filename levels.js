@@ -3,6 +3,10 @@ export const levels = [
     id: 1,
     name: 'TRAINING GROUNDS',
     time: 90,
+    parShots: 3,
+    hint: 'AIM WITH MOUSE · ADJUST POWER · HIT ALL 3 TARGETS',
+    winTitle: 'PERFECT SHOT!',
+    winMessage: 'Every target cleared. You are ready for bigger bounces!',
     targets: [
       [690, 330],
       [790, 220],
@@ -27,6 +31,10 @@ export const levels = [
     id: 2,
     name: 'MOVING MAYHEM',
     time: 55,
+    parShots: 3,
+    hint: 'MOVING PLATFORMS! TIME YOUR LAUNCH TO HIT ALL 4 TARGETS',
+    winTitle: 'RHYTHM MASTER!',
+    winMessage: 'Moving platforms could not slow your aim down.',
     targets: [
       [720, 155],
       [830, 300],
