@@ -388,6 +388,30 @@ function draw() {
   ctx.lineTo(0, 540);
   ctx.fill();
 
+  // wind updraft tunnels
+  winds.forEach((w) => {
+    const wg = ctx.createLinearGradient(0, w.y + w.h, 0, w.y);
+    wg.addColorStop(0, '#79e0c140');
+    wg.addColorStop(1, '#79e0c108');
+    ctx.fillStyle = wg;
+    ctx.beginPath();
+    ctx.roundRect(w.x, w.y, w.w, w.h, 16);
+    ctx.fill();
+
+    const nowSec = performance.now() / 1000;
+    ctx.strokeStyle = '#c8fff088';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 6; i++) {
+      const sx = w.x + 14 + ((i * 19) % Math.max(20, w.w - 28));
+      const progress = (nowSec * 0.9 + i * 0.19) % 1;
+      const sy = w.y + w.h - progress * w.h;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx, Math.max(w.y + 8, sy - 24));
+      ctx.stroke();
+    }
+  });
+
   platforms.forEach((p) => {
     rounded(p.x, p.y, p.w, p.h + 8, 8, '#31466b');
     const capColor =
