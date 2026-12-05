@@ -30,6 +30,11 @@ button {
   border: 0;
 }
 
+:where(a:any-link, button):focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
 .shell {
   max-width: 1180px;
   margin: auto;
@@ -353,7 +358,9 @@ footer {
   font-size: 65px;
   color: #ff6c60;
   text-shadow: 0 5px #b53e4e;
-  animation: float 2s ease-in-out infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float 2s ease-in-out infinite;
+  }
 }
 
 .mascot {
@@ -366,7 +373,9 @@ footer {
   background: #ffca8c;
   border: 5px solid #fff4d9;
   box-shadow: 0 5px 0 #bd765e;
-  animation: float 1.5s ease-in-out infinite alternate;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float 1.5s ease-in-out infinite alternate;
+  }
 }
 
 .mascot:after {
