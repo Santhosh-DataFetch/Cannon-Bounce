@@ -1,10 +1,103 @@
 <!doctype html>
-<html lang="en"><head>
-<script>window.__HATCHABLE__&&(window.__HATCHABLE__.primaryOrigin="https://cannon-bounce.hatchable.site");</script>
-<script>window.__HATCHABLE__={"slug":"cannon-bounce","api":"/api","primaryOrigin":"https://cannon-bounce.hatchable.site"};</script><script src="/__hatchable/config.js?v=2"></script><script src="/__hatchable/badge.js?v=2&b=0" defer></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10152b"><title>Cannon Bounce — Arcade Challenge</title><link rel="stylesheet" href="/style.css?v=dca98e0cae92"></head>
-<body><main class="shell"><header class="top"><a class="brand" href="/">✦ CANNON <b>BOUNCE</b></a><div class="topright"><span class="pill">G0119 · ARCADE</span><button id="soundBtn" class="iconbtn" aria-label="Toggle sound">♫ ON</button></div></header>
-<section id="menu" class="overlay"><div class="hero"><div class="eyebrow">AIM · LAUNCH · BOUNCE · CONQUER</div><h1>CANNON<br><em>BOUNCE!</em></h1><p>One cannon. One fearless little adventurer. A whole lot of bounce.</p><button id="playBtn" class="primary">PLAY NOW <span>→</span></button><button id="howBtn" class="secondary">HOW TO PLAY</button><div id="howText" class="how hidden">Aim with your mouse or ← →. Adjust power with W / S. Click or press SPACE to launch. Bounce off spring pads and hit every star target before time runs out.</div></div><div class="heroArt"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="island"></div><div class="cannonArt">💥</div><div class="targetArt">★</div><div class="mascot">●</div></div></section>
-<section id="game" class="game hidden"><div class="hud"><div><small>STAGE</small><strong id="levelLabel">01 / TRAINING</strong></div><div><small>SCORE</small><strong id="score">00000</strong></div><div><small>TIME</small><strong id="timer">—</strong></div><div><small>TARGETS</small><strong id="targets">0 / 3</strong></div><button id="pauseBtn" class="iconbtn">Ⅱ</button><button id="restartBtn" class="iconbtn">↻</button></div><div class="canvasWrap"><canvas id="board" width="960" height="540"></canvas><div id="hint" class="hint">MOVE YOUR MOUSE TO AIM · CLICK TO FIRE</div><div id="toast" class="toast hidden"></div></div><div class="controls"><span>← → AIM</span><span>W / S POWER</span><span>SPACE / CLICK FIRE</span><span>R RESTART</span></div></section>
-<section id="result" class="overlay hidden"><div class="resultCard"><div id="resultIcon" class="resultIcon">🏆</div><div class="eyebrow" id="resultEyebrow">LEVEL COMPLETE</div><h2 id="resultTitle">PERFECT SHOT!</h2><p id="resultText">Every target hit. Beautifully done.</p><div class="resultScore">SCORE <b id="finalScore">0</b></div><button id="nextBtn" class="primary">NEXT STAGE →</button><button id="againBtn" class="secondary">PLAY AGAIN</button><button id="homeBtn" class="textbtn">MAIN MENU</button></div></section>
-<div id="pause" class="pause hidden"><div class="pauseCard"><div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED</h2><button id="resumeBtn" class="primary">RESUME</button><button id="pauseRestart" class="secondary">RESTART LEVEL</button><button id="pauseHome" class="textbtn">MAIN MENU</button></div></div>
-<footer>BUILT FOR BIG BOUNCES <span>✦</span> G0119</footer></main><script type="module" src="/game.js?v=f9fd4cdab3a1"></script></body></html>
+<html lang="en">
+  <head>
+    <script>
+      window.__HATCHABLE__ && (window.__HATCHABLE__.primaryOrigin = 'https://cannon-bounce.hatchable.site');
+    </script>
+    <script>
+      window.__HATCHABLE__ = {
+        slug: 'cannon-bounce',
+        api: '/api',
+        primaryOrigin: 'https://cannon-bounce.hatchable.site',
+      };
+    </script>
+    <script src="/__hatchable/config.js?v=2"></script>
+    <script src="/__hatchable/badge.js?v=2&b=0" defer></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#10152b" />
+    <title>Cannon Bounce — Arcade Challenge</title>
+    <link rel="stylesheet" href="/style.css?v=dca98e0cae92" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <a class="brand" href="/">✦ CANNON <b>BOUNCE</b></a>
+        <div class="topright">
+          <span class="pill">G0119 · ARCADE</span>
+          <button id="soundBtn" class="iconbtn" type="button" aria-label="Toggle sound">♫ ON</button>
+        </div>
+      </header>
+
+      <section id="menu" class="overlay">
+        <div class="hero">
+          <div class="eyebrow">AIM · LAUNCH · BOUNCE · CONQUER</div>
+          <h1>CANNON<br /><em>BOUNCE!</em></h1>
+          <p>One cannon. One fearless little adventurer. A whole lot of bounce.</p>
+          <button id="playBtn" class="primary" type="button">PLAY NOW <span>→</span></button>
+          <button id="howBtn" class="secondary" type="button">HOW TO PLAY</button>
+          <div id="howText" class="how hidden">
+            Aim with your mouse or ← →. Adjust power with W / S. Click or press SPACE to launch. Bounce off spring pads and hit every star target before time runs out.
+          </div>
+        </div>
+        <div class="heroArt" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="cloud c1"></div>
+          <div class="cloud c2"></div>
+          <div class="island"></div>
+          <div class="cannonArt">💥</div>
+          <div class="targetArt">★</div>
+          <div class="mascot">●</div>
+        </div>
+      </section>
+
+      <section id="game" class="game hidden">
+        <div class="hud">
+          <div><small>STAGE</small><strong id="levelLabel">01 / TRAINING</strong></div>
+          <div><small>SCORE</small><strong id="score">00000</strong></div>
+          <div><small>TIME</small><strong id="timer">—</strong></div>
+          <div><small>TARGETS</small><strong id="targets">0 / 3</strong></div>
+          <button id="pauseBtn" class="iconbtn" type="button" aria-label="Pause game">Ⅱ</button>
+          <button id="restartBtn" class="iconbtn" type="button" aria-label="Restart stage">↻</button>
+        </div>
+        <div class="canvasWrap">
+          <canvas id="board" width="960" height="540"></canvas>
+          <div id="hint" class="hint">MOVE YOUR MOUSE TO AIM · CLICK TO FIRE</div>
+          <div id="toast" class="toast hidden"></div>
+        </div>
+        <div class="controls">
+          <span>← → AIM</span>
+          <span>W / S POWER</span>
+          <span>SPACE / CLICK FIRE</span>
+          <span>R RESTART</span>
+        </div>
+      </section>
+
+      <section id="result" class="overlay hidden">
+        <div class="resultCard">
+          <div id="resultIcon" class="resultIcon">🏆</div>
+          <div class="eyebrow" id="resultEyebrow">LEVEL COMPLETE</div>
+          <h2 id="resultTitle">PERFECT SHOT!</h2>
+          <p id="resultText">Every target hit. Beautifully done.</p>
+          <div class="resultScore">SCORE <b id="finalScore">0</b></div>
+          <button id="nextBtn" class="primary" type="button">NEXT STAGE →</button>
+          <button id="againBtn" class="secondary" type="button">PLAY AGAIN</button>
+          <button id="homeBtn" class="textbtn" type="button">MAIN MENU</button>
+        </div>
+      </section>
+
+      <div id="pause" class="pause hidden">
+        <div class="pauseCard">
+          <div class="eyebrow">TAKE A BREATHER</div>
+          <h2>PAUSED</h2>
+          <button id="resumeBtn" class="primary" type="button">RESUME</button>
+          <button id="pauseRestart" class="secondary" type="button">RESTART LEVEL</button>
+          <button id="pauseHome" class="textbtn" type="button">MAIN MENU</button>
+        </div>
+      </div>
+
+      <footer>BUILT FOR BIG BOUNCES <span>✦</span> G0119</footer>
+    </main>
+    <script type="module" src="/game.js?v=f9fd4cdab3a1"></script>
+  </body>
+</html>
