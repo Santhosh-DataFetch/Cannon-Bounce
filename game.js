@@ -14,6 +14,7 @@ let targets = [];
 let platforms = [];
 let bumpers = [];
 let winds = [];
+let blocks = [];
 let player = null;
 let cannon = { x: 110, y: 410, angle: -0.55, power: 650 };
 let state = 'menu';
@@ -83,6 +84,12 @@ function init(n) {
     w: w.w,
     h: w.h,
     force: w.force ?? -1250,
+  }));
+  blocks = (l.blocks || []).map((b) => ({
+    x: b.x,
+    y: b.y,
+    w: b.w,
+    h: b.h,
   }));
   cannon = { x: l.cannon[0], y: l.cannon[1], angle: -0.55, power: 650 };
   player = null;
@@ -251,6 +258,42 @@ function update(dt) {
           b.flash = 1;
           burst(b.x + nx * b.r, b.y + ny * b.r, 14, '#ff77b7');
           beep(740, 0.11, 'sine', 0.06);
+        }
+      }
+    }
+
+    for (const b of blocks) {
+      const cx = Math.max(b.x, Math.min(p.x, b.x + b.w));
+      const cy = Math.max(b.y, Math.min(p.y, b.y + b.h));
+      const dx = p.x - cx;
+      const dy = p.y - cy;
+      const distSq = dx * dx + dy * dy;
+      if (distSq < p.r * p.r) {
+        let nx = 0;
+        let ny = 0;
+        if (distSq > 0.0001) {
+          const dist = Math.sqrt(distSq);
+          nx = dx / dist;
+          ny = dy / dist;
+          p.x = cx + nx * p.r;
+          p.y = cy + ny * p.r;
+        } else {
+          const left = p.x - b.x;
+          const right = b.x + b.w - p.x;
+          const top = p.y - b.y;
+          const bottom = b.y + b.h - p.y;
+          const m = Math.min(left, right, top, bottom);
+          if (m === left) { nx = -1; p.x = b.x - p.r; }
+          else if (m === right) { nx = 1; p.x = b.x + b.w + p.r; }
+          else if (m === top) { ny = -1; p.y = b.y - p.r; }
+          else { ny = 1; p.y = b.y + b.h + p.r; }
+        }
+        const dot = p.vx * nx + p.vy * ny;
+        if (dot < 0) {
+          p.vx -= 1.78 * dot * nx;
+          p.vy -= 1.78 * dot * ny;
+          burst(cx, cy, 8, '#cbd5e1');
+          beep(210, 0.08, 'square', 0.03);
         }
       }
     }
