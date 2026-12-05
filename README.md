@@ -49,3 +49,52 @@ A vibrant, physics-driven 5-stage arcade cannon game crafted with **HTML5 Canvas
 - **Persistent Progress** — Tracks your personal best score and per-stage star ratings locally via `localStorage`, with direct stage selection from the home screen.
 - **Procedural Web Audio** — Synthesized cannon blasts, spring boings, bumper chimes, ascending combo notes, and a multi-note victory fanfare with zero external audio files.
 - **Zero Build Step** — Pure standards-based HTML5, CSS3, and ES Modules that run immediately in any modern browser.
+
+---
+
+## 🗺️ 5-Stage Campaign
+
+| Stage | Name | Targets | Time Limit | Par Shots | Signature Mechanics | Visual Theme |
+|:---:|---|:---:|:---:|:---:|---|---|
+| **01** | **Training Grounds** | 3 | `90s` | 3 | Static platforms, Spring pad | Clear sky & mint islands |
+| **02** | **Moving Mayhem** | 4 | `55s` | 3 | Horizontal moving platform, Dual springs | Warm dusk & slate hills |
+| **03** | **Spring Canyon** | 5 | `60s` | 3 | Multi-tier springs, Moving pad, Bumper orb | Sunset canyon gradient |
+| **04** | **Sky Fortress** | 5 | `65s` | 4 | Vertical elevator, Stone deflector, Wind updraft, Bumper | Alpine twilight fortress |
+| **05** | **Starlight Finale** | 6 | `75s` | 4 | Dual bumpers, Wind updraft, Stone wall, Elevators, Springs | Nebula cosmos & starfield |
+
+<details>
+<summary><strong>Stage-by-Stage Tactical Breakdown</strong></summary>
+
+1. **Stage 01 — Training Grounds:** Master cannon angle and launch power across two solid ledges and a central spring pad.
+2. **Stage 02 — Moving Mayhem:** Time your launches against an oscillating horizontal platform while chaining high-arc spring bounces.
+3. **Stage 03 — Spring Canyon:** Chain ascending spring pads across the canyon and use the overhead bumper orb to ricochet into upper targets.
+4. **Stage 04 — Sky Fortress:** Ride the emerald wind updraft over the stone fortress wall, bounce off the vertical elevator platform, and angle shots into the rear guard targets.
+5. **Stage 05 — Starlight Finale:** Combine every mechanic under a twinkling starfield — thread the wind tunnel, rebound between dual neon bumper orbs, clear the stone barrier, and sweep all 6 starlight targets.
+
+</details>
+
+---
+
+## ⚙️ Arena Mechanics & Physics
+
+| Element | Visual Cue | Physics Behavior |
+|---|---|---|
+| **Normal Platform** | Crisp mint top cap | Standard bounce (`0.76×` vertical velocity, min `300 px/s` rebound) |
+| **Spring Pad** | Golden cap with zigzag coil | High-energy launch (`1.12×` vertical velocity) for upper tiers |
+| **Moving Platform** | Coral cap (horizontal patrol) | Oscillates horizontally & transfers lateral momentum on bounce |
+| **Elevator Platform** | Mint cap with `▲ ▼` arrows | Oscillates vertically (`±58 px`) to bridge high and low elevations |
+| **Bumper Orb** | Glowing magenta-gold ring | Full 2D normal reflection (`1.05×–1.08×` bounce, min `420 px/s` exit speed) |
+| **Wind Updraft** | Translucent teal air column | Applies continuous upward lift (`-1250` to `-1300 px/s²`) |
+| **Stone Deflector** | Beveled slate block with rivets | Solid AABB-circle reflection (`0.78` restitution) blocking direct lines |
+
+---
+
+## 🏆 Scoring & Star Rating System
+
+- **Target Hit:** `100 + floor(remainingTime)` points per star target.
+- **Multi-Target Shot Combo:** Hitting multiple targets during a single flight adds `+(combo - 1) × 50` bonus points per consecutive hit and plays an ascending chime.
+- **Stage Clear Time Bonus:** Clearing all targets awards `ceil(remainingTime) × 10` bonus points.
+- **Par Star Rating:**
+  - `★★★` — Clear in **≤ Par Shots**
+  - `★★☆` — Clear in **≤ Par Shots + 2**
+  - `★☆☆` — Clear in **> Par Shots + 2**
