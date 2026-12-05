@@ -108,6 +108,8 @@ export const levels = [
     platforms: [
       [240, 430, 110, 16, 'normal'],
       [410, 395, 100, 16, 'spring'],
+      [585, 315, 115, 16, 'v-moving'],
+      [735, 385, 125, 16, 'moving'],
       [640, 195, 120, 16, 'normal'],
     ],
     cannon: [95, 420],
