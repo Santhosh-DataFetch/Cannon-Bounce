@@ -79,6 +79,7 @@ export const levels = [
       [760, 290, 110, 16, 'spring'],
       [370, 220, 120, 16, 'normal'],
     ],
+    bumpers: [{ x: 640, y: 170, r: 24, bounce: 1.05 }],
     cannon: [95, 420],
     theme: {
       skyTop: '#4e3366',
