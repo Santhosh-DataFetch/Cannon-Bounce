@@ -594,14 +594,17 @@ function draw() {
     ctx.globalAlpha = 1;
   });
 
-  // power meter
-  rounded(22, 24, 180, 48, 12, '#17213bcc');
+  // power & angle meter
+  const powerPct = Math.round(((cannon.power - 420) / 480) * 100);
+  const angleDeg = Math.round((-cannon.angle * 180) / Math.PI);
+  const barColor = powerPct > 75 ? '#ff766b' : powerPct > 40 ? '#ffd166' : '#79e0c1';
+  rounded(22, 24, 210, 52, 12, '#17213bcc');
   ctx.fillStyle = '#fff';
-  ctx.font = 'bold 12px Outfit';
+  ctx.font = 'bold 11px Outfit';
   ctx.textAlign = 'left';
-  ctx.fillText('LAUNCH POWER', 36, 42);
-  rounded(36, 51, 150, 8, 4, '#ffffff33');
-  rounded(36, 51, (150 * (cannon.power - 420)) / 480, 8, 4, '#ffd166');
+  ctx.fillText(`POWER ${powerPct}%  ·  ANGLE ${angleDeg}°`, 36, 42);
+  rounded(36, 53, 180, 8, 4, '#ffffff33');
+  rounded(36, 53, Math.max(8, (180 * powerPct) / 100), 8, 4, barColor);
   ctx.fillStyle = theme.labelColor;
   ctx.font = 'bold 13px Outfit';
   ctx.textAlign = 'right';
