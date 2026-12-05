@@ -125,4 +125,33 @@ export const levels = [
       labelColor: '#fff8e9',
     },
   },
+  {
+    id: 5,
+    name: 'STARLIGHT FINALE',
+    time: 75,
+    parShots: 4,
+    hint: 'MASTER EVERY MECHANIC · HIT ALL 6 STARLIGHT TARGETS!',
+    winTitle: 'BOUNCE LEGEND!',
+    winMessage: 'You conquered every stage of Cannon Bounce! True arcade mastery.',
+    targets: [
+      [310, 165],
+      [485, 115],
+      [625, 185],
+    ],
+    platforms: [
+      [250, 435, 105, 16, 'spring'],
+      [410, 385, 110, 16, 'moving'],
+      [530, 320, 105, 16, 'spring'],
+    ],
+    cannon: [90, 420],
+    theme: {
+      skyTop: '#131636',
+      skyBottom: '#6f4287',
+      hill: '#23204a',
+      islandBase: '#171438',
+      islandTop: '#7a5fa8',
+      labelColor: '#fff8e9',
+      stars: true,
+    },
+  },
 ];
