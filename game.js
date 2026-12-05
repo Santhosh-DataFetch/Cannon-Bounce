@@ -155,6 +155,8 @@ function update(dt) {
     if (p.type === 'moving') {
       p.x = p.baseX + Math.sin(t * 1.15 + p.phase) * 62;
       p.y = p.baseY + Math.sin(t * 1.8 + p.phase) * 12;
+    } else if (p.type === 'v-moving') {
+      p.y = p.baseY + Math.sin(t * 1.45 + p.phase) * 58;
     }
   });
   targets.forEach((q) => {
@@ -277,14 +279,15 @@ function draw() {
 
   platforms.forEach((p) => {
     rounded(p.x, p.y, p.w, p.h + 8, 8, '#31466b');
-    rounded(
-      p.x,
-      p.y,
-      p.w,
-      7,
-      5,
-      p.type === 'spring' ? '#ffd166' : p.type === 'moving' ? '#ff8278' : '#d7f1e7'
-    );
+    const capColor =
+      p.type === 'spring'
+        ? '#ffd166'
+        : p.type === 'moving'
+          ? '#ff8278'
+          : p.type === 'v-moving'
+            ? '#79e0c1'
+            : '#d7f1e7';
+    rounded(p.x, p.y, p.w, 7, 5, capColor);
     if (p.type === 'spring') {
       ctx.strokeStyle = '#fff4c1';
       ctx.lineWidth = 3;
@@ -296,6 +299,11 @@ function draw() {
         ctx.lineTo(x + 16, p.y + 8);
       }
       ctx.stroke();
+    } else if (p.type === 'v-moving') {
+      ctx.fillStyle = '#c8fff0';
+      ctx.font = 'bold 11px Outfit';
+      ctx.textAlign = 'center';
+      ctx.fillText('▲ ▼', p.x + p.w / 2, p.y + 19);
     }
   });
 
