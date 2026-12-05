@@ -1,5 +1,6 @@
 import { levels } from './levels.js';
 import { beep, isSoundEnabled, playFanfare, playTargetChime, setSoundEnabled } from './audio.js';
+import { computeStars, loadProgress, saveStageResult } from './storage.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('board');
@@ -99,6 +100,10 @@ function updateHud() {
 function result(win) {
   const l = levels[level - 1];
   const isLast = level >= levels.length;
+  const stars = win ? computeStars(shots, l.parShots || 3) : 0;
+  if (win) {
+    saveStageResult(level, levels.length, score, stars);
+  }
   state = 'result';
   $('result').classList.remove('hidden');
   $('resultIcon').textContent = win ? (isLast ? '👑' : '🏆') : '💥';
