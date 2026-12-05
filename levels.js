@@ -57,4 +57,31 @@ export const levels = [
       labelColor: '#fff8e9',
     },
   },
+  {
+    id: 3,
+    name: 'SPRING CANYON',
+    time: 60,
+    parShots: 3,
+    hint: 'CHAIN THE SPRING PADS AND USE THE BUMPER ORB TO BANK HIGH',
+    winTitle: 'CANYON ACE!',
+    winMessage: 'You rode every spring pad across the canyon sunset!',
+    targets: [
+      [420, 160],
+      [560, 240],
+      [710, 120],
+    ],
+    platforms: [
+      [290, 435, 115, 16, 'spring'],
+      [465, 360, 110, 16, 'spring'],
+    ],
+    cannon: [95, 420],
+    theme: {
+      skyTop: '#4e3366',
+      skyBottom: '#f29f78',
+      hill: '#6e3f52',
+      islandBase: '#4d2b3c',
+      islandTop: '#e08b6d',
+      labelColor: '#fff8e9',
+    },
+  },
 ];
