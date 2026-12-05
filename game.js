@@ -356,6 +356,21 @@ function draw() {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 
+  if (theme.stars) {
+    const nowSec = performance.now() / 1000;
+    for (let i = 0; i < 48; i++) {
+      const sx = ((i * 197 + 41) % (W - 20)) + 10;
+      const sy = ((i * 113 + 23) % 280) + 18;
+      const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(nowSec * 1.4 + i));
+      ctx.globalAlpha = twinkle;
+      ctx.fillStyle = i % 5 === 0 ? '#ffd166' : '#ffffff';
+      ctx.beginPath();
+      ctx.arc(sx, sy, i % 4 === 0 ? 2 : 1.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
   ctx.fillStyle = '#ffffff22';
   for (let i = 0; i < 8; i++) {
     const x = ((i * 173 + performance.now() * 0.012) % 1100) - 70;
