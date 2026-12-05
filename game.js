@@ -349,9 +349,10 @@ function rounded(x, y, w, h, r, color) {
 
 function draw() {
   const l = levels[level - 1];
+  const theme = l.theme;
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, level === 1 ? '#78b7e9' : '#555fa7');
-  g.addColorStop(1, level === 1 ? '#f8d9a3' : '#f0a77f');
+  g.addColorStop(0, theme.skyTop);
+  g.addColorStop(1, theme.skyBottom);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 
@@ -363,7 +364,7 @@ function draw() {
     ctx.fill();
   }
 
-  ctx.fillStyle = level === 1 ? '#4c9b8c' : '#3d547d';
+  ctx.fillStyle = theme.hill;
   ctx.beginPath();
   ctx.moveTo(0, 465);
   ctx.quadraticCurveTo(240, 440, 440, 470);
@@ -405,11 +406,11 @@ function draw() {
   // decorative islands
   for (let i = 0; i < 5; i++) {
     const x = i * 220 + 30;
-    ctx.fillStyle = '#286e70';
+    ctx.fillStyle = theme.islandBase;
     ctx.beginPath();
     ctx.ellipse(x, 477, 85, 20, 0, Math.PI, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#b8e3b6';
+    ctx.fillStyle = theme.islandTop;
     ctx.beginPath();
     ctx.ellipse(x, 468, 86, 12, 0, Math.PI, Math.PI * 2);
     ctx.fill();
@@ -526,9 +527,11 @@ function draw() {
   ctx.fillText('LAUNCH POWER', 36, 42);
   rounded(36, 51, 150, 8, 4, '#ffffff33');
   rounded(36, 51, (150 * (cannon.power - 420)) / 480, 8, 4, '#ffd166');
-  ctx.fillStyle = '#17213b';
+  ctx.fillStyle = theme.labelColor;
   ctx.font = 'bold 13px Outfit';
-  ctx.fillText(l.name, W - 225, 39);
+  ctx.textAlign = 'right';
+  ctx.fillText(l.name, W - 26, 40);
+  ctx.textAlign = 'left';
 }
 
 function frame(now) {
