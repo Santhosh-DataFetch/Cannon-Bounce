@@ -442,6 +442,18 @@ function draw() {
     ctx.restore();
   });
 
+  // stone deflector blocks
+  blocks.forEach((b) => {
+    rounded(b.x, b.y, b.w, b.h, 8, '#283655');
+    rounded(b.x + 3, b.y + 3, b.w - 6, b.h - 6, 6, '#50648a');
+    rounded(b.x + 4, b.y + 4, b.w - 8, 6, 3, '#9bb1d6');
+    ctx.fillStyle = '#283655';
+    ctx.beginPath();
+    ctx.arc(b.x + b.w / 2, b.y + 18, 2.5, 0, Math.PI * 2);
+    ctx.arc(b.x + b.w / 2, b.y + b.h - 14, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
   // decorative islands
   for (let i = 0; i < 5; i++) {
     const x = i * 220 + 30;
