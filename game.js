@@ -318,14 +318,18 @@ function draw() {
     ctx.strokeStyle = '#fff9';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    const vx = Math.cos(cannon.angle) * cannon.power;
-    const vy = Math.sin(cannon.angle) * cannon.power;
-    for (let i = 0; i < 32; i++) {
-      const tt = i * 0.075;
-      const x = cannon.x + Math.cos(cannon.angle) * 48 + vx * tt;
-      const y = cannon.y + Math.sin(cannon.angle) * 48 + vy * tt + 450 * tt * tt * 0.5;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+    let px = cannon.x + Math.cos(cannon.angle) * 48;
+    let py = cannon.y + Math.sin(cannon.angle) * 48;
+    let vx = Math.cos(cannon.angle) * cannon.power;
+    let vy = Math.sin(cannon.angle) * cannon.power;
+    const stepDt = 0.032;
+    ctx.moveTo(px, py);
+    for (let i = 0; i < 42; i++) {
+      vy += 900 * stepDt;
+      px += vx * stepDt;
+      py += vy * stepDt;
+      vx *= Math.pow(0.995, stepDt * 60);
+      ctx.lineTo(px, py);
     }
     ctx.stroke();
     ctx.setLineDash([]);
