@@ -1,11 +1,8 @@
+import { levels } from './levels.js';
 const $=id=>document.getElementById(id);
 const canvas=$('board'),ctx=canvas.getContext('2d');
 const W=960,H=540;
 let level=1,score=0,time=0,remaining=0,targets=[],platforms=[],player=null,cannon={x:110,y:410,angle:-.55,power:650},state='menu',paused=false,last=0,particles=[],shots=0,sound=true,audioCtx=null,toastTimer=0;
-const levels=[
- {name:'TRAINING GROUNDS',time:90,targets:[[690,330],[790,220],[560,175]],platforms:[[390,430,180,18,'normal'],[610,390,115,16,'spring'],[490,270,110,16,'normal']],cannon:[115,420],bg:0},
- {name:'MOVING MAYHEM',time:55,targets:[[720,155],[830,300],[560,205],[770,420]],platforms:[[350,430,150,18,'normal'],[510,330,100,16,'spring'],[680,380,120,16,'moving'],[420,210,100,16,'spring']],cannon:[100,420],bg:1}
-];
 function beep(f=440,d=.08,type='sine',vol=.04){if(!sound)return;try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}catch{}}
 function showToast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');toastTimer=1.4}
 function init(n){level=n;let l=levels[n-1];time=l.time;remaining=l.targets.length;targets=l.targets.map(([x,y])=>({x,y,r:19,hit:false,phase:Math.random()*6}));platforms=l.platforms.map(([x,y,w,h,type],i)=>({x,y,w,h,type,baseX:x,baseY:y,phase:i*1.7}));cannon={x:l.cannon[0],y:l.cannon[1],angle:-.55,power:650};player=null;particles=[];shots=0;score=n===1?0:score;state='playing';paused=false;$('menu').classList.add('hidden');$('result').classList.add('hidden');$('pause').classList.add('hidden');$('game').classList.remove('hidden');$('levelLabel').textContent=String(n).padStart(2,'0')+' / '+l.name;$('hint').textContent=n===1?'AIM WITH MOUSE · ADJUST POWER · HIT ALL 3 TARGETS':'MOVING PLATFORMS! HIT ALL TARGETS BEFORE TIME RUNS OUT';updateHud();beep(520,.12)}
