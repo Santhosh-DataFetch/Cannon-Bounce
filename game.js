@@ -418,6 +418,30 @@ function draw() {
     }
   });
 
+  // bumper orbs
+  bumpers.forEach((b) => {
+    const scale = 1 + b.flash * 0.18;
+    const r = b.r * scale;
+    ctx.save();
+    ctx.shadowColor = b.flash > 0 ? '#ffffff' : '#ff66b2';
+    ctx.shadowBlur = 16 + b.flash * 14;
+    ctx.fillStyle = b.flash > 0.2 ? '#fff4fa' : '#ff5ea8';
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#ffd1e8';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, r * 0.65, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, r * 0.28, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
   // decorative islands
   for (let i = 0; i < 5; i++) {
     const x = i * 220 + 30;
