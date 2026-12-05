@@ -14,7 +14,14 @@ export const levels = [
       [490, 270, 110, 16, 'normal'],
     ],
     cannon: [115, 420],
-    bg: 0,
+    theme: {
+      skyTop: '#78b7e9',
+      skyBottom: '#f8d9a3',
+      hill: '#4c9b8c',
+      islandBase: '#286e70',
+      islandTop: '#b8e3b6',
+      labelColor: '#17213b',
+    },
   },
   {
     id: 2,
@@ -33,6 +40,13 @@ export const levels = [
       [420, 210, 100, 16, 'spring'],
     ],
     cannon: [100, 420],
-    bg: 1,
+    theme: {
+      skyTop: '#555fa7',
+      skyBottom: '#f0a77f',
+      hill: '#3d547d',
+      islandBase: '#28456e',
+      islandTop: '#8cc7c4',
+      labelColor: '#fff8e9',
+    },
   },
 ];
