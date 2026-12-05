@@ -12,6 +12,7 @@ let time = 0;
 let remaining = 0;
 let targets = [];
 let platforms = [];
+let bumpers = [];
 let player = null;
 let cannon = { x: 110, y: 410, angle: -0.55, power: 650 };
 let state = 'menu';
@@ -67,6 +68,13 @@ function init(n) {
     baseX: x,
     baseY: y,
     phase: i * 1.7,
+  }));
+  bumpers = (l.bumpers || []).map((b) => ({
+    x: b.x,
+    y: b.y,
+    r: b.r || 24,
+    bounce: b.bounce || 1.06,
+    flash: 0,
   }));
   cannon = { x: l.cannon[0], y: l.cannon[1], angle: -0.55, power: 650 };
   player = null;
@@ -162,6 +170,9 @@ function update(dt) {
   targets.forEach((q) => {
     q.phase += dt * 2;
   });
+  bumpers.forEach((b) => {
+    if (b.flash > 0) b.flash = Math.max(0, b.flash - dt * 4);
+  });
 
   if (player) {
     const p = player;
@@ -200,6 +211,34 @@ function update(dt) {
         p.vx += s.type === 'moving' ? Math.cos(t * 1.15 + s.phase) * 90 : 0;
         burst(p.x, s.y, 9, s.type === 'spring' ? '#ffd166' : '#b8e9ff');
         beep(s.type === 'spring' ? 620 : 340, 0.09, 'triangle');
+      }
+    }
+
+    for (const b of bumpers) {
+      const dx = p.x - b.x;
+      const dy = p.y - b.y;
+      const distSq = dx * dx + dy * dy;
+      const minDist = p.r + b.r;
+      if (distSq < minDist * minDist && distSq > 0.0001) {
+        const dist = Math.sqrt(distSq);
+        const nx = dx / dist;
+        const ny = dy / dist;
+        p.x = b.x + nx * (minDist + 1);
+        p.y = b.y + ny * (minDist + 1);
+        const dot = p.vx * nx + p.vy * ny;
+        if (dot < 0) {
+          p.vx = (p.vx - 2 * dot * nx) * b.bounce;
+          p.vy = (p.vy - 2 * dot * ny) * b.bounce;
+          const speed = Math.hypot(p.vx, p.vy);
+          if (speed < 420) {
+            const scale = 420 / Math.max(1, speed);
+            p.vx *= scale;
+            p.vy *= scale;
+          }
+          b.flash = 1;
+          burst(b.x + nx * b.r, b.y + ny * b.r, 14, '#ff77b7');
+          beep(740, 0.11, 'sine', 0.06);
+        }
       }
     }
 
