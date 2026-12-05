@@ -112,6 +112,8 @@ export const levels = [
       [735, 385, 125, 16, 'moving'],
       [640, 195, 120, 16, 'normal'],
     ],
+    bumpers: [{ x: 750, y: 145, r: 24, bounce: 1.08 }],
+    blocks: [{ x: 520, y: 240, w: 28, h: 150 }],
     cannon: [95, 420],
     theme: {
       skyTop: '#243a69',
