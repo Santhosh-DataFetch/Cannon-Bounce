@@ -114,6 +114,7 @@ export const levels = [
     ],
     bumpers: [{ x: 750, y: 145, r: 24, bounce: 1.08 }],
     blocks: [{ x: 520, y: 240, w: 28, h: 150 }],
+    winds: [{ x: 350, y: 140, w: 95, h: 310, force: -1250 }],
     cannon: [95, 420],
     theme: {
       skyTop: '#243a69',
