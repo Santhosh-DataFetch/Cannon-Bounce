@@ -147,3 +147,54 @@ Cannon-Bounce/
     ├── verify-levels.mjs         # Physics simulation proving every target in Stages 1–5 is reachable
     └── test-game.mjs             # Unit tests for level schema, star rating, audio, and DOM IDs
 ```
+
+---
+
+## ♿ Accessibility & Modern Web Standards
+
+- **Semantic Landmarks & Dialogs:** Separated `<header>`, `<main>`, and `<footer>` landmarks with `role="dialog"` / `aria-modal="true"` overlays and background `inert` locking + focus restoration.
+- **Screen Reader Announcements:** In-game score/combo toasts announce via a polite `aria-live="polite"` region, and expandable controls expose `aria-expanded` / `aria-controls`.
+- **Keyboard & Focus UX:** Full keyboard playability (`← →`, `W / S`, `Shift` fine aim, `Space`, `1–5`, `R`, `M`, `Esc`) paired with high-contrast `:focus-visible` focus rings.
+- **Motion & Touch Ergonomics:** Decorative idle animations respect `@media (prefers-reduced-motion: no-preference)`, interactive buttons enforce `44×44px` minimum target size, and the `<canvas>` uses `touch-action: none` for uninterrupted touch aiming.
+
+---
+
+## 🛠️ Local Development & Verification
+
+Cannon Bounce requires **no npm install or bundler**. Serve the repository over any local HTTP server:
+
+```bash
+git clone https://github.com/Santhosh-DataFetch/Cannon-Bounce.git
+cd Cannon-Bounce
+python3 -m http.server 8080
+```
+
+Then open **http://localhost:8080** in your browser.
+
+> Use a local HTTP server rather than `file://` so ES module imports (`levels.js`, `audio.js`, `storage.js`) resolve cleanly under CORS rules.
+
+### Automated Verification Suite
+
+Run the included Node.js test suites (requires Node.js 18+) to validate level schema integrity, star-rating persistence, DOM element bindings, and physics reachability of every target across all 5 stages:
+
+```bash
+node scripts/test-game.mjs
+node scripts/verify-levels.mjs
+```
+
+---
+
+## 🚀 Deployment
+
+The production build is deployed on **Vercel** from the `main` branch:
+
+- **Live URL:** [https://cannon-bounce.vercel.app/](https://cannon-bounce.vercel.app/)
+- Because the app consists solely of static HTML, CSS, and ES modules, pushing to `main` deploys directly with zero build configuration.
+
+---
+
+<div align="center">
+
+Built with precision physics & zero dependencies. ✦ **Cannon Bounce — 5-Stage Edition**
+
+</div>
