@@ -98,3 +98,52 @@ A vibrant, physics-driven 5-stage arcade cannon game crafted with **HTML5 Canvas
   - `★★★` — Clear in **≤ Par Shots**
   - `★★☆` — Clear in **≤ Par Shots + 2**
   - `★☆☆` — Clear in **> Par Shots + 2**
+
+---
+
+## 🎮 Controls & Shortcuts
+
+| Input | Action |
+|---|---|
+| **Mouse / Touch Move** | Aim cannon angle toward pointer |
+| **Click / Tap** | Aim & launch mascot projectile |
+| `←` / `→` or `A` / `D` | Adjust cannon angle (hold `Shift` for precision fine aim) |
+| `W` / `S` or `↑` / `↓` | Adjust launch power (`420–900 px/s`, hold `Shift` for fine steps) |
+| `Space` | Launch mascot projectile |
+| `1` – `5` | Jump directly to Stage `01` – `05` |
+| `R` | Restart current stage |
+| `M` | Toggle procedural audio on/off |
+| `Esc` | Pause or resume active stage |
+
+---
+
+## 🧱 Architecture & Project Structure
+
+Cannon Bounce is organized into focused, zero-dependency ES modules with clear separation between stage data, physics/rendering loop, audio synthesis, and progress persistence:
+
+```mermaid
+flowchart LR
+  HTML["index.html (UI & Dialogs)"] --> Game["game.js (Loop, Physics & Canvas 2D)"]
+  CSS["style.css (Theme, Layout & Motion)"] --> HTML
+  Levels["levels.js (5 Stages & Palettes)"] --> Game
+  Audio["audio.js (Web Audio Synth)"] --> Game
+  Storage["storage.js (localStorage & Stars)"] --> Game
+  Tests["scripts/verify-levels.mjs & test-game.mjs"] -. verifies .-> Levels
+  Tests -. verifies .-> Storage
+  Tests -. verifies .-> HTML
+```
+
+```text
+Cannon-Bounce/
+├── index.html                    # Semantic app shell, HUD, stage select, and modal dialogs
+├── style.css                     # Responsive layout, focus rings, reduced-motion, and theme tokens
+├── game.js                       # 60fps loop, physics collisions, trajectory preview, and Canvas renderer
+├── levels.js                     # 5-stage campaign definitions, themes, bumpers, blocks, and winds
+├── audio.js                      # Procedural Web Audio synthesizer (chimes, impacts, fanfare)
+├── storage.js                    # Persistent high scores, stage stars, and par efficiency logic
+├── assets/
+│   └── gameplay-training-grounds.png
+└── scripts/
+    ├── verify-levels.mjs         # Physics simulation proving every target in Stages 1–5 is reachable
+    └── test-game.mjs             # Unit tests for level schema, star rating, audio, and DOM IDs
+```
