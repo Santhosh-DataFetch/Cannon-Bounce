@@ -1,105 +1,51 @@
 <div align="center">
 
-# Cannon Bounce
+# ✦ Cannon Bounce
 
-### Aim. Launch. Bounce. Hit every target.
+### Aim. Launch. Bounce. Conquer all five sky arenas.
 
-A colorful, two-stage physics arcade game built with HTML5 Canvas and vanilla JavaScript.
+A vibrant, physics-driven 5-stage arcade cannon game crafted with **HTML5 Canvas 2D**, **Web Audio API**, and zero-dependency **vanilla ES modules**.
 
-**[▶ PLAY CANNON BOUNCE](https://cannon-bounce.vercel.app/)**
+[![Live Demo](https://img.shields.io/badge/Play_Live-Vercel-ffd166?style=for-the-badge&logo=vercel&logoColor=11162d)](https://cannon-bounce.vercel.app/)
+[![Stages](https://img.shields.io/badge/Campaign-5_Stages-79e0c1?style=for-the-badge)](https://github.com/Santhosh-DataFetch/Cannon-Bounce)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-76a8ff?style=for-the-badge)](https://github.com/Santhosh-DataFetch/Cannon-Bounce)
+[![Canvas 2D](https://img.shields.io/badge/Engine-Canvas_2D_%2B_Web_Audio-ff665c?style=for-the-badge)](https://github.com/Santhosh-DataFetch/Cannon-Bounce)
 
-[Source repository](https://github.com/Santhosh-DataFetch/Cannon-Bounce)
+<br />
+
+**[▶ PLAY CANNON BOUNCE LIVE](https://cannon-bounce.vercel.app/)** · **[Explore Stages](#-5-stage-campaign)** · **[Controls](#-controls--shortcuts)** · **[Run Verification](#-local-development--verification)**
+
+<br />
+
+<img src="assets/gameplay-training-grounds.png" alt="Cannon Bounce gameplay showing launch power gauge, spring pad, and glowing star targets" width="820" />
 
 </div>
 
 ---
 
-## Overview
+## Table of Contents
 
-Cannon Bounce is a physics-based arcade game. Set the cannon's angle and launch power, fire the character across the stage, and use platforms and spring pads to reach every star target before time runs out.
-
-There are two playable stages: a relaxed training level for learning the controls, followed by a more demanding moving-platform challenge with a shorter countdown.
-
-## Gameplay
-
-### Stage 1 — Training Grounds
-
-A beginner-friendly arena with three targets, fixed platforms, and a spring pad. Learn to aim, tune launch power, and use bounces to reach targets.
-
-### Stage 2 — Moving Mayhem
-
-A faster challenge with four targets, moving platforms, spring pads, and a shorter time limit. Plan each launch and adjust your aim as the stage geometry shifts.
-
-## Controls
-
-| Input | Action |
-|---|---|
-| Move the mouse over the game | Aim the cannon |
-| Left-click | Launch the character |
-| `←` / `→` or `A` / `D` | Adjust the cannon angle |
-| `W` / `S` or `↑` / `↓` | Increase or decrease launch power |
-| `Space` | Launch the character |
-| `R` | Restart the current stage |
-| `Esc` | Pause or resume |
-
-## Features
-
-- **Cannon aiming:** Aim with the mouse or keyboard and preview the projected trajectory.
-- **Adjustable launch power:** Tune each shot to reach targets at different heights and distances.
-- **Arcade physics:** Gravity, velocity, collisions, platform landings, and spring-assisted bounces.
-- **Target scoring:** Hit targets to earn points and clear the stage.
-- **Two playable stages:** A guided training area and a moving-platform challenge.
-- **Game flow:** Title screen, instructions, HUD, pause menu, restart, victory, and defeat states.
-- **Audio feedback:** Procedurally generated sound effects with an in-game sound toggle.
-- **Responsive layout:** Interface adapts to desktop and smaller screens.
-
-## Run locally
-
-Cannon Bounce is a static browser game. It does not require a package installation or build process.
-
-```bash
-git clone https://github.com/Santhosh-DataFetch/Cannon-Bounce.git
-cd Cannon-Bounce
-python3 -m http.server 8080
-```
-
-Open **http://localhost:8080** in your browser.
-
-> Use a local HTTP server rather than opening `index.html` directly with `file://`.
-
-## Project structure
-
-```text
-Cannon-Bounce/
-├── index.html   # Game page and interface
-├── style.css    # Layout, styling, and responsive design
-├── game.js      # Canvas rendering, physics, controls, and game states
-├── assets/      # Game art and supporting assets (if present)
-└── README.md    # Project documentation
-```
-
-## Built with
-
-- **HTML5** — page structure and Canvas element
-- **CSS3** — visual design and responsive layout
-- **JavaScript (ES modules)** — game loop, input, physics, collisions, UI, and audio
-- **Canvas 2D API** — real-time rendering
-- **Web Audio API** — lightweight procedural sound effects
-
-No game engine or external runtime dependencies are required.
-
-## Live version
-
-The production web version is deployed on Vercel:
-
-**[https://cannon-bounce.vercel.app/](https://cannon-bounce.vercel.app/)**
-
-The Vercel project is linked to this GitHub repository. New commits to the production branch can trigger automatic deployments.
+- [Overview](#-overview)
+- [5-Stage Campaign](#-5-stage-campaign)
+- [Arena Mechanics & Physics](#-arena-mechanics--physics)
+- [Scoring & Star Rating System](#-scoring--star-rating-system)
+- [Controls & Shortcuts](#-controls--shortcuts)
+- [Architecture & Project Structure](#-architecture--project-structure)
+- [Accessibility & Modern Web Standards](#-accessibility--modern-web-standards)
+- [Local Development & Verification](#-local-development--verification)
+- [Deployment](#-deployment)
 
 ---
 
-<div align="center">
+## 🎯 Overview
 
-Made for the joy of a perfectly timed bounce. ✦
+**Cannon Bounce** is a precision-arc physics arcade game where every shot counts. Dial in your launch angle and cannon power with a live step-simulated trajectory preview, fire the fearless mascot across floating sky arenas, chain bounces off spring pads and bumper orbs, ride vertical wind updrafts, and bank past stone deflectors to shatter every glowing star target before the countdown expires.
 
-</div>
+### Key Highlights
+
+- **5 Hand-Crafted Stages** — Progress from beginner training islands to moving platforms, canyon bumper trick shots, a wind-swept sky fortress, and a twilight starfield finale.
+- **Step-Simulated Trajectory Guide** — Dotted launch preview integrates exact gravity (`900 px/s²`), horizontal air drag, and wind updraft lift in real time.
+- **Combo & Par Star System** — Hit multiple star targets in a single flight for escalating combo multipliers and earn up to `3★` per stage based on par efficiency.
+- **Persistent Progress** — Tracks your personal best score and per-stage star ratings locally via `localStorage`, with direct stage selection from the home screen.
+- **Procedural Web Audio** — Synthesized cannon blasts, spring boings, bumper chimes, ascending combo notes, and a multi-note victory fanfare with zero external audio files.
+- **Zero Build Step** — Pure standards-based HTML5, CSS3, and ES Modules that run immediately in any modern browser.
