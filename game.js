@@ -681,6 +681,29 @@ $('soundBtn').onclick = () => {
   $('soundBtn').textContent = next ? '♫ ON' : '♫ OFF';
 };
 
+function renderMenuProgress() {
+  const progress = loadProgress();
+  const bestEl = $('bestScorePill');
+  if (bestEl) {
+    bestEl.textContent = 'BEST · ' + String(progress.bestScore).padStart(5, '0');
+  }
+  const grid = $('stageGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  levels.forEach((lvl) => {
+    const stars = Number(progress.stageStars[lvl.id]) || 0;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stageCard' + (stars > 0 ? ' cleared' : '');
+    btn.innerHTML =
+      `<span class="stageNum">${String(lvl.id).padStart(2, '0')}</span>` +
+      `<span class="stageName">${lvl.name}</span>` +
+      `<span class="stageStars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</span>`;
+    btn.onclick = () => init(lvl.id);
+    grid.appendChild(btn);
+  });
+}
+
 function home() {
   state = 'menu';
   paused = false;
@@ -688,6 +711,8 @@ function home() {
   $('result').classList.add('hidden');
   $('pause').classList.add('hidden');
   $('menu').classList.remove('hidden');
+  renderMenuProgress();
 }
 
+renderMenuProgress();
 requestAnimationFrame(frame);

@@ -24,7 +24,8 @@
       <header class="top">
         <a class="brand" href="/">✦ CANNON <b>BOUNCE</b></a>
         <div class="topright">
-          <span class="pill">G0119 · ARCADE</span>
+          <span id="bestScorePill" class="pill">BEST · 00000</span>
+          <span class="pill">G0119 · 5 STAGES</span>
           <button id="soundBtn" class="iconbtn" type="button" aria-label="Toggle sound">♫ ON</button>
         </div>
       </header>
@@ -33,11 +34,17 @@
         <div class="hero">
           <div class="eyebrow">AIM · LAUNCH · BOUNCE · CONQUER</div>
           <h1>CANNON<br /><em>BOUNCE!</em></h1>
-          <p>One cannon. One fearless little adventurer. A whole lot of bounce.</p>
-          <button id="playBtn" class="primary" type="button">PLAY NOW <span>→</span></button>
-          <button id="howBtn" class="secondary" type="button">HOW TO PLAY</button>
+          <p>One cannon. One fearless little adventurer. Five escalating bounce arenas.</p>
+          <div class="menuActions">
+            <button id="playBtn" class="primary" type="button">PLAY CAMPAIGN <span>→</span></button>
+            <button id="howBtn" class="secondary" type="button">HOW TO PLAY</button>
+          </div>
           <div id="howText" class="how hidden">
-            Aim with your mouse or ← →. Adjust power with W / S. Click or press SPACE to launch. Bounce off spring pads and hit every star target before time runs out.
+            Aim with your mouse or ← → (Shift for fine aim). Adjust power with W / S. Click or press SPACE to launch. Ride spring pads, bank off bumper orbs, and ride wind updrafts to clear every star target before time runs out!
+          </div>
+          <div class="stageSelectWrap">
+            <div class="eyebrow stageHeading">SELECT STAGE</div>
+            <div id="stageGrid" class="stageGrid" role="group" aria-label="Select stage"></div>
           </div>
         </div>
         <div class="heroArt" aria-hidden="true">
