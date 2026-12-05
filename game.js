@@ -1,4 +1,5 @@
 import { levels } from './levels.js';
+import { beep, isSoundEnabled, playFanfare, playTargetChime, setSoundEnabled } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('board');
@@ -22,26 +23,7 @@ let paused = false;
 let last = 0;
 let particles = [];
 let shots = 0;
-let sound = true;
-let audioCtx = null;
 let toastTimer = 0;
-
-function beep(f = 440, d = 0.08, type = 'sine', vol = 0.04) {
-  if (!sound) return;
-  try {
-    audioCtx ??= new (window.AudioContext || window.webkitAudioContext)();
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.type = type;
-    o.frequency.value = f;
-    g.gain.setValueAtTime(vol, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
-    o.connect(g);
-    g.connect(audioCtx.destination);
-    o.start();
-    o.stop(audioCtx.currentTime + d);
-  } catch {}
-}
 
 function showToast(t) {
   $('toast').textContent = t;
@@ -126,7 +108,8 @@ function result(win) {
   $('finalScore').textContent = score;
   $('nextBtn').classList.toggle('hidden', isLast || !win);
   $('againBtn').textContent = win && isLast ? 'PLAY AGAIN' : 'RETRY STAGE';
-  beep(win ? 880 : 150, 0.35, win ? 'triangle' : 'sawtooth');
+  if (win) playFanfare();
+  else beep(150, 0.35, 'sawtooth');
 }
 
 function launch() {
@@ -686,8 +669,8 @@ $('homeBtn').onclick = home;
 $('againBtn').onclick = () => init(level >= levels.length && targets.every((t) => t.hit) ? 1 : level);
 $('nextBtn').onclick = () => init(Math.min(levels.length, level + 1));
 $('soundBtn').onclick = () => {
-  sound = !sound;
-  $('soundBtn').textContent = sound ? '♫ ON' : '♫ OFF';
+  const next = setSoundEnabled(!isSoundEnabled());
+  $('soundBtn').textContent = next ? '♫ ON' : '♫ OFF';
 };
 
 function home() {
