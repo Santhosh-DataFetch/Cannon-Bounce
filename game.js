@@ -13,6 +13,7 @@ let remaining = 0;
 let targets = [];
 let platforms = [];
 let bumpers = [];
+let winds = [];
 let player = null;
 let cannon = { x: 110, y: 410, angle: -0.55, power: 650 };
 let state = 'menu';
@@ -75,6 +76,13 @@ function init(n) {
     r: b.r || 24,
     bounce: b.bounce || 1.06,
     flash: 0,
+  }));
+  winds = (l.winds || []).map((w) => ({
+    x: w.x,
+    y: w.y,
+    w: w.w,
+    h: w.h,
+    force: w.force ?? -1250,
   }));
   cannon = { x: l.cannon[0], y: l.cannon[1], angle: -0.55, power: 650 };
   player = null;
@@ -178,6 +186,11 @@ function update(dt) {
     const p = player;
     const prevY = p.y;
     p.vy += 900 * dt;
+    for (const w of winds) {
+      if (p.x + p.r > w.x && p.x - p.r < w.x + w.w && p.y + p.r > w.y && p.y - p.r < w.y + w.h) {
+        p.vy += w.force * dt;
+      }
+    }
     p.x += p.vx * dt;
     p.y += p.vy * dt;
     p.rot += p.vx * dt * 0.006;
@@ -373,6 +386,11 @@ function draw() {
     ctx.moveTo(px, py);
     for (let i = 0; i < 42; i++) {
       vy += 900 * stepDt;
+      for (const w of winds) {
+        if (px + 15 > w.x && px - 15 < w.x + w.w && py + 15 > w.y && py - 15 < w.y + w.h) {
+          vy += w.force * stepDt;
+        }
+      }
       px += vx * stepDt;
       py += vy * stepDt;
       vx *= Math.pow(0.995, stepDt * 60);
