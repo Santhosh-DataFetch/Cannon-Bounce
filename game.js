@@ -124,6 +124,7 @@ function launch() {
     rot: 0,
     alive: true,
     trail: [],
+    combo: 0,
   };
   shots++;
   burst(player.x, player.y, 18, '#ffd166');
@@ -290,11 +291,13 @@ function update(dt) {
       const dy = p.y - q.y;
       if (dx * dx + dy * dy < (p.r + q.r) ** 2) {
         q.hit = true;
-        const pts = 100 + Math.max(0, Math.floor(time));
+        p.combo += 1;
+        const comboBonus = p.combo > 1 ? (p.combo - 1) * 50 : 0;
+        const pts = 100 + Math.max(0, Math.floor(time)) + comboBonus;
         score += pts;
         burst(q.x, q.y, 26, '#ffdf77');
-        beep(820, 0.16, 'triangle', 0.07);
-        showToast('+ ' + pts + ' POINTS!');
+        playTargetChime(p.combo);
+        showToast(p.combo > 1 ? `COMBO x${p.combo}! +${pts} PTS` : `+${pts} POINTS!`);
       }
     }
 
