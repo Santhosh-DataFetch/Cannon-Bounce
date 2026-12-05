@@ -140,6 +140,7 @@ function launch() {
     r: 15,
     rot: 0,
     alive: true,
+    trail: [],
   };
   shots++;
   burst(player.x, player.y, 18, '#ffd166');
@@ -202,6 +203,8 @@ function update(dt) {
     p.y += p.vy * dt;
     p.rot += p.vx * dt * 0.006;
     p.vx *= Math.pow(0.995, dt * 60);
+    p.trail.push({ x: p.x, y: p.y });
+    if (p.trail.length > 14) p.trail.shift();
 
     // Ground contact is edge-triggered: never emit particles every frame while resting.
     if (prevY + p.r <= 480 && p.y + p.r >= 480 && p.vy > 0) {
@@ -560,8 +563,17 @@ function draw() {
     ctx.fillText('★', q.x, q.y + 8);
   });
 
-  // player mascot
+  // player mascot & flight trail
   if (player) {
+    player.trail.forEach((pt, idx) => {
+      const ratio = (idx + 1) / player.trail.length;
+      ctx.globalAlpha = ratio * 0.35;
+      ctx.fillStyle = '#fff3d6';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, player.r * ratio * 0.65, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
     ctx.save();
     ctx.translate(player.x, player.y);
     ctx.rotate(player.rot);
