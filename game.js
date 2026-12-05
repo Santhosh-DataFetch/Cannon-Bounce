@@ -84,6 +84,7 @@ function init(n) {
   $('menu').classList.add('hidden');
   $('result').classList.add('hidden');
   $('pause').classList.add('hidden');
+  $('appMain').inert = false;
   $('game').classList.remove('hidden');
   $('levelLabel').textContent = String(n).padStart(2, '0') + ' / ' + l.name;
   $('hint').textContent = l.hint;
@@ -106,6 +107,7 @@ function result(win) {
   }
   state = 'result';
   $('result').classList.remove('hidden');
+  $('appMain').inert = true;
   $('resultIcon').textContent = win ? (isLast ? '👑' : '🏆') : '💥';
   $('resultEyebrow').textContent = win ? (isLast ? 'CAMPAIGN COMPLETE' : 'STAGE CLEARED') : 'TIME / FLIGHT OVER';
   $('resultTitle').textContent = win ? l.winTitle : 'NICE TRY!';
@@ -116,6 +118,8 @@ function result(win) {
   $('resultShots').textContent = `SHOTS ${shots} · PAR ${l.parShots || 3}`;
   $('nextBtn').classList.toggle('hidden', isLast || !win);
   $('againBtn').textContent = win && isLast ? 'PLAY AGAIN' : 'RETRY STAGE';
+  const focusTarget = isLast || !win ? $('againBtn') : $('nextBtn');
+  focusTarget.focus();
   if (win) playFanfare();
   else beep(150, 0.35, 'sawtooth');
 }
@@ -680,11 +684,17 @@ function togglePause() {
   if (state !== 'playing') return;
   paused = !paused;
   $('pause').classList.toggle('hidden', !paused);
+  $('appMain').inert = paused;
+  if (paused) $('resumeBtn').focus();
+  else $('pauseBtn').focus();
   beep(300, 0.06);
 }
 
 $('playBtn').onclick = () => init(1);
-$('howBtn').onclick = () => $('howText').classList.toggle('hidden');
+$('howBtn').onclick = () => {
+  const hidden = $('howText').classList.toggle('hidden');
+  $('howBtn').setAttribute('aria-expanded', String(!hidden));
+};
 $('restartBtn').onclick = () => init(level);
 $('pauseBtn').onclick = togglePause;
 $('resumeBtn').onclick = togglePause;
@@ -724,11 +734,13 @@ function renderMenuProgress() {
 function home() {
   state = 'menu';
   paused = false;
+  $('appMain').inert = false;
   $('game').classList.add('hidden');
   $('result').classList.add('hidden');
   $('pause').classList.add('hidden');
   $('menu').classList.remove('hidden');
   renderMenuProgress();
+  $('playBtn').focus();
 }
 
 renderMenuProgress();
