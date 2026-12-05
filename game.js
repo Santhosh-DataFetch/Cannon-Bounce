@@ -648,15 +648,29 @@ window.addEventListener('keydown', (e) => {
     if (state === 'playing') togglePause();
     return;
   }
+  if (e.code === 'KeyM') {
+    const next = setSoundEnabled(!isSoundEnabled());
+    $('soundBtn').textContent = next ? '♫ ON' : '♫ OFF';
+    return;
+  }
+  if (/^Digit[1-5]$/.test(e.code) && (state === 'menu' || state === 'playing')) {
+    const targetStage = Number(e.code.replace('Digit', ''));
+    if (targetStage <= levels.length) {
+      init(targetStage);
+      return;
+    }
+  }
   if (state !== 'playing' || paused) return;
   if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) {
     e.preventDefault();
   }
+  const angleStep = e.shiftKey ? 0.014 : 0.045;
+  const powerStep = e.shiftKey ? 8 : 22;
   if (!player) {
-    if (e.code === 'ArrowLeft' || e.code === 'KeyA') cannon.angle = Math.max(-1.35, cannon.angle - 0.045);
-    if (e.code === 'ArrowRight' || e.code === 'KeyD') cannon.angle = Math.min(0.18, cannon.angle + 0.045);
-    if (e.code === 'ArrowUp' || e.code === 'KeyW') cannon.power = Math.min(900, cannon.power + 22);
-    if (e.code === 'ArrowDown' || e.code === 'KeyS') cannon.power = Math.max(420, cannon.power - 22);
+    if (e.code === 'ArrowLeft' || e.code === 'KeyA') cannon.angle = Math.max(-1.35, cannon.angle - angleStep);
+    if (e.code === 'ArrowRight' || e.code === 'KeyD') cannon.angle = Math.min(0.18, cannon.angle + angleStep);
+    if (e.code === 'ArrowUp' || e.code === 'KeyW') cannon.power = Math.min(900, cannon.power + powerStep);
+    if (e.code === 'ArrowDown' || e.code === 'KeyS') cannon.power = Math.max(420, cannon.power - powerStep);
     if (e.code === 'Space') launch();
   }
   if (e.code === 'KeyR') init(level);
