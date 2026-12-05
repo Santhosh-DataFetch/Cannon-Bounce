@@ -110,7 +110,10 @@ function result(win) {
   $('resultEyebrow').textContent = win ? (isLast ? 'CAMPAIGN COMPLETE' : 'STAGE CLEARED') : 'TIME / FLIGHT OVER';
   $('resultTitle').textContent = win ? l.winTitle : 'NICE TRY!';
   $('resultText').textContent = win ? l.winMessage : 'The arena is ready when you are. Take another shot!';
+  $('resultStars').textContent = win ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '☆☆☆';
+  $('resultStars').setAttribute('aria-label', `${stars} of 3 stars`);
   $('finalScore').textContent = score;
+  $('resultShots').textContent = `SHOTS ${shots} · PAR ${l.parShots || 3}`;
   $('nextBtn').classList.toggle('hidden', isLast || !win);
   $('againBtn').textContent = win && isLast ? 'PLAY AGAIN' : 'RETRY STAGE';
   if (win) playFanfare();

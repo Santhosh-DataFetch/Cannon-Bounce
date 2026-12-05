@@ -500,8 +500,23 @@ canvas {
   padding: 15px;
   background: #ffffff10;
   border-radius: 12px;
-  margin: 18px 0;
+  margin: 14px 0 8px;
   font-family: 'DM Mono';
+}
+
+.resultStars {
+  font-size: 28px;
+  letter-spacing: 6px;
+  color: var(--yellow);
+  margin: 10px 0 4px;
+}
+
+.resultMeta {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--mint);
+  margin-bottom: 16px;
 }
 
 .resultScore b {
